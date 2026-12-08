@@ -1,0 +1,27 @@
+name: Notify search engines (IndexNow)
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the site to deploy
+        run: sleep 180
+      - name: Send all sitemap URLs to IndexNow (Bing, Yandex, Seznam, Naver)
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          urls = re.findall(r"<loc>(.*?)</loc>", open("site/sitemap.xml").read())
+          body = json.dumps({"host": "www.dedram.com", "key": "aa221856da29ad50b1621472edeca1fd",
+                             "keyLocation": "https://www.dedram.com/aa221856da29ad50b1621472edeca1fd.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=60) as r:
+              print("IndexNow:", r.status, len(urls), "URLs")
+          PY

@@ -34,9 +34,9 @@ dict(slug="write-off-or-sell-bad-debt",
           ("Is it better to write off or sell?", "Writing off gives clean books but no cash. Selling gives clean books and some cash now. If the account still has a realistic chance of being collected by someone, selling usually beats writing off alone.")]),
 
 dict(slug="sell-unpaid-invoices",
-     title="Can you sell an invoice your customer won't pay? | DeDram",
+     title="Can you sell an overdue or written-off invoice? (Not factoring) | DeDram",
      h1="Can you sell an invoice your customer won't pay?",
-     desc="Yes. Overdue and written-off business invoices can be sold for cash. How it works, what buyers look at, and how it differs from factoring and collection agencies.",
+     desc="Yes. Invoices months past due or already written off can be sold for cash, without recourse. How it works, what buyers look at, and how it differs from factoring and collection agencies.",
      sub="Yes. Unpaid business-to-business invoices are assets that can be sold, even when they are months or years past due.",
      body='''
 <h2>How selling an unpaid invoice works</h2>
