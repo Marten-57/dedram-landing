@@ -410,3 +410,6 @@ footer .wrap{
 .prose li{margin:6px 0;}
 .callout{background:var(--accent-soft);border-left:3px solid var(--accent);padding:18px 22px;margin:26px 0;}
 .callout p{color:var(--ink);}
+.prose table{border-collapse:collapse;width:100%;margin-top:6px;font-size:15.5px;}
+.prose th,.prose td{padding:10px 18px 10px 0;border-bottom:1px solid var(--line);text-align:left;}
+.prose th{font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);}
